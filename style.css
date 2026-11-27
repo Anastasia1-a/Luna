@@ -1,0 +1,192 @@
+
+/* Layout: one 1200px container, 120px section rhythm, left-aligned headings everywhere. */
+:root{--bg:#0C0606;--card:#1D1414;--gold:#EFC88B;--muted:#C9A56C;--accent:#EF764E;--line:#4A3023;--foot:#150C0B;--field:#6E5442;--ink:#0C0606;--cream:#FFF7EB;--serif:'Cormorant Garamond','Classy Vogue',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--muted);font-family:var(--sans);font-size:18px;line-height:1.5;letter-spacing:0}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--gold);text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.section{padding-block:60px}
+.h2{font-size:64px;line-height:1.05}
+.lede{font-size:18px;max-width:60ch}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav ul{display:flex;gap:40px;list-style:none;margin:0;padding:0}
+.nav a,.foot a{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 0;display:inline-block}
+.nav a:hover,.foot a:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.logo{display:flex;align-items:center;gap:14px;font:500 18px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+.logo .u{height:.72em;width:auto;flex:none;display:block;margin-right:.38em}
+.nav a.logo,.foot a.logo{display:flex;align-items:baseline;gap:0;padding:0;font:500 18px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+.site-head{position:sticky;top:0;z-index:50;background:rgba(12,6,6,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(74,48,35,.6)}
+section[id]{scroll-margin-top:72px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:999px;background:var(--accent);color:var(--ink);font:600 16px var(--sans);border:0;cursor:pointer;transition:background .2s ease-out,transform .2s ease-out}
+.btn:hover{background:#F58A64}.btn:active{transform:translateY(1px)}
+.ph{background:linear-gradient(160deg,#2a1d19,#120a09);border-radius:16px;display:flex;align-items:flex-end;padding:16px;color:#8d735a;font-size:13px;min-height:200px}
+.photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px;background:var(--card)}
+.frame{position:relative;overflow:hidden;border-radius:16px}
+.frame.fade{overflow:visible;border-radius:0}
+.frame.fade .photo{border-radius:0;background:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 70%,transparent 100%);mask-composite:intersect}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:64px;align-items:center;padding-block:48px 60px}
+.hero h1{font-size:92px;line-height:1}
+.video{position:absolute;left:-60px;top:40px;width:132px;height:132px}
+.video button{position:absolute;inset:38px;width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);background:var(--bg);color:var(--gold);cursor:pointer;display:grid;place-items:center}
+.video svg.ring{position:absolute;inset:0;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.about .card{margin-left:-120px;position:relative;padding:64px;border-radius:16px;background:var(--card)}
+.card{background:var(--card);border-radius:16px}
+.link{display:inline-block;margin-top:24px;color:var(--gold);font-size:16px;font-weight:500;border-bottom:1px solid var(--gold);padding-bottom:2px}
+.link:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button.link{background:none;border-width:0 0 1px;border-style:solid;border-color:var(--gold);padding:0 0 2px;font-family:inherit;line-height:inherit;cursor:pointer}
+/* About: expandable text. The row grows smoothly (0fr to 1fr), the photo stays centered next to the card, nothing else is touched. */
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1)}
+.more.open{grid-template-rows:1fr}
+.more>.in{min-height:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .3s ease,visibility 0s .45s}
+.more.open>.in{visibility:visible;opacity:1;transition:opacity .35s ease .12s,visibility 0s}
+.more p{margin-top:16px;text-wrap:pretty}
+.points{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.points li{display:flex;gap:14px;align-items:baseline;font-size:16px;line-height:1.5}
+.points li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.more,.more>.in{transition:none}}
+.acc{border-top:1px solid var(--line)}
+.acc button.row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;padding:0;background:none;border:0;border-bottom:1px solid var(--line);color:var(--gold);font:400 28px/1.1 var(--serif);text-align:left;cursor:pointer}
+.acc .body{padding:0 0 24px;border-bottom:1px solid var(--line)}
+.acc button.row[aria-expanded="true"]{border-bottom:0}
+.frame.fade-v{overflow:visible;border-radius:0}
+.frame.fade-v .photo{border-radius:0;background:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:80px;align-items:stretch}
+.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:48px}
+.benefits .card{padding:40px 24px;min-height:273px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;border-radius:12px}
+.benefits .card .icon{margin-bottom:0;width:36px;height:36px}
+.head-c{text-align:center}.head-c .lede{margin-left:auto;margin-right:auto}
+/* Benefits motion: cards rise in one after another and their icons draw themselves (once, on scroll); then icons float very slowly; cards lift on hover. */
+.benefits .card{border:1px solid transparent;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease}
+.benefits .card .icon{transition:stroke .35s ease;animation:float 7s ease-in-out infinite}
+.benefits .card:nth-child(2) .icon{animation-delay:-1.7s}.benefits .card:nth-child(3) .icon{animation-delay:-3.4s}.benefits .card:nth-child(4) .icon{animation-delay:-5.1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (hover:hover){.benefits .card:hover{transform:translateY(-4px);border-color:rgba(239,200,139,.28);box-shadow:0 14px 34px rgba(0,0,0,.4)}.benefits .card:hover .icon{stroke:var(--gold)}}
+.js-reveal [data-reveal]{opacity:0}
+.js-reveal [data-reveal].is-in{opacity:1;animation:rise .75s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+.js-reveal .benefits .icon *{stroke-dasharray:1;stroke-dashoffset:1}
+.js-reveal .benefits .is-in .icon *{stroke-dashoffset:0;animation:draw 1.2s cubic-bezier(.4,0,.2,1) calc(var(--d,0s) + .3s) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.benefits .card,.benefits .card .icon{animation:none;transition:none}.js-reveal [data-reveal]{opacity:1}.js-reveal [data-reveal].is-in,.js-reveal .benefits .is-in .icon *{animation:none}.js-reveal .benefits .icon *{stroke-dasharray:none;stroke-dashoffset:0}.benefits .card:hover{transform:none}}
+/* Translated page (browser translation sets lang/class on <html>; fit-text.js adds .fit-text): longer words must not unbalance the cards.
+   Every card gets a one-line title and a 3-line text; sizes are fitted by fit-text.js. English is never touched. */
+html.fit-text .benefits{gap:16px}
+html.fit-text .benefits .card{padding-inline:12px}
+@media (max-width:1180px) and (min-width:961px){html.fit-text .benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+html.fit-text .benefits h3{white-space:nowrap}
+html.fit-text .benefits p{max-width:none;text-wrap:balance}
+.benefits h3{font-size:28px;line-height:1.1}
+.benefits p{font-size:15px;max-width:26ch}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.offer .card{margin-left:-80px;padding:64px;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.band{overflow:hidden;padding-block:48px}
+.band .strip{display:flex;white-space:nowrap;width:max-content;background:var(--card);border-block:1px solid var(--line);padding:20px 0;transform:rotate(-1.5deg);animation:slide 40s linear infinite}
+.band span{font:400 30px/1 var(--serif);color:var(--cream);padding-right:48px}
+@keyframes slide{to{transform:rotate(-1.5deg) translateX(-50%)}}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:stretch}
+.form{padding:64px 56px;display:flex;flex-direction:column;gap:24px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:16px;color:var(--gold)}
+.field input,.field textarea{background:transparent;border:1px solid var(--field);border-radius:12px;padding:0 16px;min-height:52px;color:var(--cream);font:400 16px var(--sans);width:100%}
+.field textarea{padding-top:14px;min-height:112px;resize:vertical}
+.field ::placeholder{color:#A38A72;opacity:1}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin-top:40px}
+.info div{display:flex;flex-direction:column;gap:6px}
+.info b{font:400 22px/1.2 var(--serif);color:var(--gold)}
+.info span{font-size:16px;overflow-wrap:anywhere}
+.icon{width:32px;height:32px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.map{margin-top:40px;min-height:280px}
+.side{display:flex;flex-direction:column;min-width:0}
+.side .map{flex:1}
+.frame.fade-vl{overflow:visible;border-radius:0}
+.frame.fade-vl .photo{border-radius:0;background:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(to right,transparent 0,#000 32%,#000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(to right,transparent 0,#000 32%,#000 100%);mask-composite:intersect}
+.site-foot{background:var(--foot);margin-top:0}
+.foot{border:0}
+.foot .top{display:flex;justify-content:space-between;align-items:center;min-height:100px}
+.foot ul{display:flex;gap:48px;list-style:none;margin:0;padding:0}
+.foot .bot{border:0;padding-block:32px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;font-size:14px}
+.soc{display:flex;gap:24px}
+.soc svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:960px){
+.hero,.about,.svc,.offer,.contact{grid-template-columns:minmax(0,1fr)}
+.hero h1{font-size:56px}.h2{font-size:44px}
+.about .card,.offer .card{margin:-48px 16px 0}
+.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav ul,.foot ul{gap:20px;flex-wrap:wrap}
+.video{left:12px;top:-60px}
+.form{padding:40px 24px}
+}
+@media (max-width:560px){.benefits{grid-template-columns:minmax(0,1fr)}.nav ul{display:none}.about .card,.offer .card{padding:32px 24px}.foot .top{flex-direction:column;gap:12px;padding-block:24px}.foot ul{gap:12px 16px;justify-content:center}.foot a{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.band .strip,.video svg.ring{animation:none}}
+/* Offer → band: remove the empty gap between the offer card/photo and the strip */
+#offer{padding-bottom:0}
+.band{padding-top:16px}
+@media (max-width:560px){.band{padding-top:32px}}
+
+.acc .item .body{display:none}.acc .item.open .body{display:block}
+.acc .item.open svg .p{d:path("M6 15l6-6 6 6")}
+body{overflow-x:hidden}
+/* Contact form states. Layout and colors of the fields stay as designed; each field only gets a reserved message row. */
+.fields{display:flex;flex-direction:column}
+.fields .field{display:block}
+.fields .field label{display:block;margin-bottom:8px}
+.fields input,.fields textarea{display:block}
+.ctl{position:relative}
+.fields .ctl input{padding-right:48px}
+.msg{min-height:32px;padding:4px 0 8px;box-sizing:border-box;font-size:14px;line-height:20px;color:#FF8F86}
+.field.is-err .ctl input{border-color:#E5584F}
+.field.is-ok .ctl input{border-color:#5FB98A}
+.tick{display:none;position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:#5FB98A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.field.is-ok .tick{display:block}
+.msg .sug{font:inherit;line-height:20px;color:var(--gold);background:none;border:0;padding:0;margin:0;text-decoration:underline;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.btn[aria-disabled="true"]:hover{background:var(--accent)}
+.btn .spin{display:none;width:20px;height:20px;border:2px solid rgba(12,6,6,.3);border-top-color:#0C0606;border-radius:50%;animation:formspin .8s linear infinite}
+.btn.loading{pointer-events:none}
+.btn.loading .lbl{display:none}
+.btn.loading .spin{display:inline-block}
+@keyframes formspin{to{transform:rotate(360deg)}}
+.status{min-height:44px;margin-top:-8px;text-align:center;font-size:14px;line-height:20px}
+.status.ok{color:var(--gold)}
+.status.err{color:#FF8F86}
+.msg.one-line{display:flex;white-space:pre;overflow:hidden}
+.msg.one-line .sug{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:480px){.msg{min-height:52px}}
+/* Video modal with slider: dark overlay, centered stage, prev/next buttons, dots. Stage takes the shape of the active video (16:9 or 9:16). */
+.vmodal{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;margin:0;overflow:visible;color:var(--gold)}
+.vmodal:not([open]){display:none}
+.vmodal[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;animation:vfade .25s ease-out}
+.vmodal::backdrop{background:rgba(12,6,6,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vstage{position:relative;display:flex;align-items:center;justify-content:center}
+.vslider{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 80px rgba(0,0,0,.6);touch-action:pan-y;
+  --w:min(92vw,1100px);--ar:16/9;width:var(--w);aspect-ratio:var(--ar);max-height:calc(100dvh - 140px);transition:width .35s ease,aspect-ratio .35s ease}
+.vslider.is-portrait{--w:min(92vw,calc((100dvh - 140px)*9/16));--ar:9/16}
+.vtrack{display:flex;height:100%;transition:transform .35s ease}
+.vslide{position:relative;flex:0 0 100%;height:100%;overflow:hidden;background:var(--card)}
+.vslide::before{content:"";position:absolute;inset:-24px;background:var(--poster) center/cover;filter:blur(28px) brightness(.45)}
+.vslide video{position:relative;display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.vclose{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:2}
+.vclose,.vnav{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s ease-out,border-color .2s ease-out,opacity .2s}
+.vclose:hover,.vnav:hover{background:var(--line);border-color:var(--gold)}
+.vnav{position:absolute;top:50%;margin-top:-24px;z-index:2}
+.vnav.prev{left:-72px}.vnav.next{right:-72px}
+.vmodal.single .vnav,.vmodal.single .vdots{display:none}
+.vdots{display:flex;gap:12px;align-items:center;min-height:24px}
+.vdot{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer;transition:background .2s,width .2s,border-radius .2s;position:relative}
+.vdot::after{content:"";position:absolute;inset:-12px}
+.vdot[aria-current="true"]{background:var(--accent);border-color:var(--accent);width:28px;border-radius:999px}
+.vclose:focus-visible,.vnav:focus-visible,.vdot:focus-visible,.video button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body.vopen{overflow:hidden}
+.vnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80%,420px);text-align:center;font-size:15px;line-height:22px;color:var(--gold);z-index:3}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+/* narrow screens: buttons sit on the video edges instead of outside it */
+@media (max-width:1280px){.vnav.prev{left:12px}.vnav.next{right:12px}.vnav{background:rgba(29,20,20,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}}
+@media (max-width:560px){.vclose,.vnav{width:44px;height:44px}.vnav{margin-top:-22px;width:44px}.vnav.prev{left:8px}.vnav.next{right:8px}}
+@media (prefers-reduced-motion:reduce){.vmodal[open]{animation:none}.vslider,.vtrack,.vdot{transition:none}}
