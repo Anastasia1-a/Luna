@@ -139,10 +139,12 @@ html.fit-text .benefits p{max-width:none;text-wrap:balance}
 .nav ul a{display:block;padding:16px 0;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.burger span,.nav ul{transition:none}}
-/* Mobile: hero photo → About photo. A gold hairline separates the two sections so two photos never touch; the About photo is shorter than the hero one. */
+/* Mobile: About starts with its title and text (card first), the photo follows and tucks under the card; a gold hairline separates it from the hero photo. */
 @media (max-width:960px){
 .hero{padding-bottom:48px}
 #about{padding-top:0}
+.about .card{order:-1;margin:0 16px;z-index:2}
+.about .frame{margin-top:-40px}
 #about::before{content:"";display:block;height:1px;margin:0 auto 40px;background:linear-gradient(90deg,transparent,var(--line) 18%,var(--gold) 50%,var(--line) 82%,transparent);opacity:.8}
 }
 @media (max-width:560px){.about .frame{height:440px!important}}
