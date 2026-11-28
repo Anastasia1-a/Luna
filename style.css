@@ -102,6 +102,22 @@ html.fit-text .benefits p{max-width:none;text-wrap:balance}
 .info span{font-size:16px;overflow-wrap:anywhere}
 .icon{width:32px;height:32px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
 .map{margin-top:40px;min-height:280px}
+.info span a{color:inherit;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.info span a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+/* Interactive map (live site only): sits above the static picture, which stays as the fallback */
+.map .live{position:absolute;inset:0;z-index:2;background:var(--card);font-family:var(--sans)}
+.map.is-live>img,.map.is-live>svg{visibility:hidden}
+.map .leaflet-control-zoom{border:1px solid var(--line)!important;border-radius:10px!important;overflow:hidden;box-shadow:none!important}
+.map .leaflet-control-zoom a{background:var(--card);color:var(--gold);border-bottom-color:var(--line);width:34px;height:34px;line-height:34px}
+.map .leaflet-control-zoom a:hover{background:#2a1c1a;color:var(--gold)}
+.map .leaflet-control-attribution{background:rgba(12,6,6,.72)!important;color:#8d7352!important;font-size:10px}
+.map .leaflet-control-attribution a{color:var(--muted)!important}
+.map .leaflet-popup-content-wrapper,.map .leaflet-popup-tip{background:var(--card);color:var(--muted);border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.map .leaflet-popup-content{margin:14px 16px;font-size:14px;line-height:1.5}
+.map .leaflet-popup-content strong{font:400 18px var(--serif);color:var(--gold)}
+.map .leaflet-popup-content a{color:var(--accent)}
+.map .luna-pin{background:none;border:0}
+.map .leaflet-container:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .side{display:flex;flex-direction:column;min-width:0}
 .side .map{flex:1}
 .frame.fade-vl{overflow:visible;border-radius:0}

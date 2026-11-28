@@ -403,6 +403,93 @@ document.querySelectorAll('.acc .row').forEach(function(b){b.addEventListener('c
   window.matchMedia('(min-width:561px)').addEventListener('change', function (m) { if (m.matches) set(false); });
 })();
 
+/* Interactive map (Leaflet + CARTO dark tiles). The static picture and pin stay as the fallback:
+   they remain visible if the script, the tiles or JavaScript itself fail to load.
+   The pin position and the popup text come from the same data attributes / address text shown in Contact. */
+(function () {
+  var box = document.querySelector('.map[data-lat]');
+  if (!box) return;
+  var lat = parseFloat(box.getAttribute('data-lat'));
+  var lng = parseFloat(box.getAttribute('data-lng'));
+  var zoom = parseInt(box.getAttribute('data-zoom') || '17', 10);
+  if (isNaN(lat) || isNaN(lng)) return;
+  var started = false;
+  var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';
+
+  function load(cb) {
+    if (window.L && window.L.map) return cb();
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = CDN + 'leaflet.css';
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = CDN + 'leaflet.js';
+    js.onload = cb;
+    js.onerror = function () {};            /* fallback picture stays */
+    document.head.appendChild(js);
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function init() {
+    if (started) return;
+    started = true;
+    load(function () {
+      var L = window.L;
+      var live = document.createElement('div');
+      live.className = 'live';
+      live.setAttribute('role', 'region');
+      live.setAttribute('aria-label', 'Interactive map: LUNA Salon');
+      box.appendChild(live);
+
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var touch = !!(L.Browser && L.Browser.mobile);
+      var map = L.map(live, {
+        center: [lat, lng], zoom: zoom, minZoom: 12, maxZoom: 19,
+        scrollWheelZoom: false,               /* the page keeps scrolling; wheel zoom switches on after a click */
+        dragging: !touch,                     /* one finger scrolls the page on phones; pinch and the +/- buttons zoom */
+        tap: false, zoomAnimation: !reduce, fadeAnimation: !reduce, markerZoomAnimation: !reduce
+      });
+
+      var ok = 0, bad = 0;
+      var tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd', maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      }).addTo(map);
+      tiles.on('tileload', function () { ok++; if (ok === 1) box.classList.add('is-live'); });
+      tiles.on('tileerror', function () {
+        bad++;
+        if (!ok && bad > 4) { box.classList.remove('is-live'); if (live.parentNode) live.parentNode.removeChild(live); map.remove(); }
+      });
+
+      var addrEl = document.querySelector('[data-address]');
+      var tmp = document.createElement('div');
+      if (addrEl) tmp.innerHTML = addrEl.innerHTML.replace(/<br\s*\/?>/gi, ' ');
+      var addr = tmp.textContent.replace(/\s+/g, ' ').trim();
+      var pin = '<svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="#EF764E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z" fill="#0C0606"></path><circle cx="16" cy="13" r="3"></circle></svg>';
+      var marker = L.marker([lat, lng], {
+        icon: L.divIcon({ className: 'luna-pin', html: pin, iconSize: [36, 36], iconAnchor: [18, 34], popupAnchor: [0, -34] }),
+        title: 'LUNA Salon', alt: 'LUNA Salon'
+      }).addTo(map);
+      var link = 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng;
+      marker.bindPopup('<strong>LUNA Salon</strong><br>' + esc(addr) + '<br><a href="' + link + '" target="_blank" rel="noopener">Open in Maps</a>', { closeButton: false, autoPanPadding: [16, 16] });
+
+      map.on('focus', function () { map.scrollWheelZoom.enable(); });
+      map.on('blur', function () { map.scrollWheelZoom.disable(); });
+      map.on('click', function () { map.scrollWheelZoom.enable(); });
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { io.disconnect(); init(); }
+    }, { rootMargin: '300px 0px' });
+    io.observe(box);
+  } else {
+    init();
+  }
+})();
+
 /* Benefits: reveal on scroll (once). Cards in the same row get a short stagger; each icon's lines draw themselves. */
 (function () {
   var root = document.documentElement;
