@@ -387,6 +387,22 @@ document.querySelectorAll('.acc .row').forEach(function(b){b.addEventListener('c
   });
 })();
 
+/* Mobile menu: hamburger toggles the nav panel; closes on link tap, Escape, outside tap or when the screen widens. */
+(function () {
+  var btn = document.querySelector('.burger');
+  var list = document.getElementById('nav-links');
+  if (!btn || !list) return;
+  function set(open) {
+    list.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { set(!list.classList.contains('open')); });
+  list.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && list.classList.contains('open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (list.classList.contains('open') && !e.target.closest('.nav')) set(false); });
+  window.matchMedia('(min-width:561px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+})();
+
 /* Benefits: reveal on scroll (once). Cards in the same row get a short stagger; each icon's lines draw themselves. */
 (function () {
   var root = document.documentElement;

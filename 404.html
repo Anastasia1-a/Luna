@@ -29,19 +29,36 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .foot .bot{border:0;padding-block:32px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;font-size:14px}
 .soc{display:flex;gap:24px}
 .soc svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* Mobile menu: hamburger opens a full-width panel under the header */
+.burger{display:none;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;cursor:pointer;position:relative;color:var(--gold);-webkit-tap-highlight-color:transparent}
+.burger span{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.burger:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:8px}
+@media (max-width:560px){
+.burger{display:block}
+.nav ul{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px;background:var(--bg);border-bottom:1px solid rgba(74,48,35,.6);box-shadow:0 18px 30px rgba(0,0,0,.45);visibility:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+.nav ul.open{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .25s ease,transform .25s ease,visibility 0s}
+.nav ul li+li{border-top:1px solid rgba(74,48,35,.45)}
+.nav ul a{display:block;padding:16px 0;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.burger span,.nav ul{transition:none}}
 @media (max-width:960px){.nav ul,.foot ul{gap:20px;flex-wrap:wrap}.code{font-size:140px}.nf h1{font-size:44px}}
-@media (max-width:560px){.nav ul{display:none}.code{font-size:104px}.nf h1{font-size:36px}.foot .top{flex-direction:column;gap:12px;padding-block:24px}.foot ul{gap:12px 16px;justify-content:center}.foot a{font-size:13px}}
+@media (max-width:560px){.code{font-size:104px}.nf h1{font-size:36px}.foot .top{flex-direction:column;gap:12px;padding-block:24px}.foot ul{gap:12px 16px;justify-content:center}.foot a{font-size:13px}}
 </style><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head><body><div class="page">
 <header class="site-head"><div class="wrap">
 <nav class="nav" aria-label="Main">
 <a class="logo notranslate" translate="no" href="/" aria-label="LUNA">L<svg class="u" viewBox="1.7 12.9 32.6 25.3" aria-hidden="true"><defs><mask id="um1"><rect x="-5" y="-5" width="50" height="50" fill="#fff"></rect><circle cx="26" cy="14" r="13.5" fill="#000"></circle></mask></defs><circle cx="18" cy="22" r="16" fill="#EF764E" mask="url(#um1)" transform="rotate(-45 18 22)"></circle></svg>NA</a>
-<ul>
+<ul id="nav-links">
 <li><a href="/#about">About</a></li>
 <li><a href="/#services">Services</a></li>
 <li><a href="/#benefits">Benefits</a></li>
 <li><a href="/#contact">Contact</a></li>
 </ul>
+<button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 </nav>
 </div></header>
 
@@ -73,4 +90,21 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </div>
 </div></footer>
 </div>
+<script>
+/* Mobile menu: hamburger toggles the nav panel; closes on link tap, Escape, outside tap or when the screen widens. */
+(function () {
+  var btn = document.querySelector('.burger');
+  var list = document.getElementById('nav-links');
+  if (!btn || !list) return;
+  function set(open) {
+    list.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { set(!list.classList.contains('open')); });
+  list.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && list.classList.contains('open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (list.classList.contains('open') && !e.target.closest('.nav')) set(false); });
+  window.matchMedia('(min-width:561px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+})();
+</script>
 </body></html>
