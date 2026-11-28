@@ -403,7 +403,7 @@ document.querySelectorAll('.acc .row').forEach(function(b){b.addEventListener('c
   window.matchMedia('(min-width:561px)').addEventListener('change', function (m) { if (m.matches) set(false); });
 })();
 
-/* Interactive map (Leaflet + CARTO dark tiles). The static picture and pin stay as the fallback:
+/* Interactive map (Leaflet + OpenStreetMap tiles, darkened with CSS). The static picture and pin stay as the fallback:
    they remain visible if the script, the tiles or JavaScript itself fail to load.
    The pin position and the popup text come from the same data attributes / address text shown in Contact. */
 (function () {
@@ -452,9 +452,9 @@ document.querySelectorAll('.acc .row').forEach(function(b){b.addEventListener('c
       });
 
       var ok = 0, bad = 0;
-      var tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd', maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, className: 'dark-tiles',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
       tiles.on('tileload', function () { ok++; if (ok === 1) box.classList.add('is-live'); });
       tiles.on('tileerror', function () {
