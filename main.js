@@ -312,6 +312,7 @@ document.querySelectorAll('.acc .row').forEach(function(b){b.addEventListener('c
   }
   function load(v) {   /* each video is loaded only when it is first shown */
     if (v.getAttribute('data-ready')) return;
+    var ps = v.getAttribute('data-poster'); if (ps && !v.getAttribute('poster')) v.setAttribute('poster', ps);   /* poster is fetched only when the video is first shown */
     v.setAttribute('data-ready', '1');
     v.addEventListener('error', fail, true);   /* <source> errors do not bubble, so capture */
     var mp4 = v.getAttribute('data-mp4'), webm = v.getAttribute('data-webm');
