@@ -193,6 +193,24 @@ html.fit-text .benefits p{max-width:none;text-wrap:balance}
 #about::before{content:"";display:block;height:1px;margin:0 auto 40px;background:linear-gradient(90deg,transparent,var(--line) 18%,var(--gold) 50%,var(--line) 82%,transparent);opacity:.8}
 }
 @media (max-width:560px){.about .frame{height:440px!important}}
+.info .nw,.info .al{white-space:nowrap}
+/* Phones and small tablets: "Start Now" and the round video button share one row (the video button no longer sits on top of the photo); contacts stay two per row */
+@media (max-width:960px){
+.hero{grid-template-columns:auto minmax(0,1fr);column-gap:20px;row-gap:0;align-items:center}
+.hero>div{display:contents}
+.hero h1{grid-column:1/-1;grid-row:1}.hero .lede{grid-column:1/-1;grid-row:2}
+.hero .lede{margin-bottom:32px}
+.hero .btn{grid-column:1;grid-row:3;justify-self:start;align-self:center;margin-top:0!important}
+.hero .video{position:relative;left:auto;top:auto;grid-column:2;grid-row:3;justify-self:start;align-self:center;width:120px;height:120px}
+.hero .video button{inset:32px;width:56px;height:56px}
+.hero .frame{grid-column:1/-1;grid-row:4;margin-top:28px}
+}
+@media (max-width:560px){
+.info{grid-template-columns:auto minmax(0,1fr);gap:32px 20px}
+.info span{font-size:14px}
+.info b{font-size:20px}
+}
+@media (max-width:359px){.info{grid-template-columns:minmax(0,1fr)}.hero .video{width:104px;height:104px}.hero .video button{inset:24px}}
 @media (prefers-reduced-motion:reduce){.band .strip,.video svg.ring{animation:none}}
 /* Offer → band: remove the empty gap between the offer card/photo and the strip */
 #offer{padding-bottom:0}
@@ -288,7 +306,7 @@ body.vopen{overflow:hidden}
 <div style="position:relative">
 <div class="frame" style="height:640px"><img class="photo" src="hero.webp?v=edd60663" srcset="hero-mobile.webp?v=bd102f2e 700w, hero.webp?v=edd60663 1352w" sizes="(max-width:960px) calc(100vw - 48px), 520px" fetchpriority="high" decoding="async" alt="Black-and-white portrait of a woman with her hand on her face" style="object-position:50% 20%"></div>
 <div class="video">
-<svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="c" d="M66 66 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"></path></defs><text fill="#EFC88B" font-family="Montserrat,sans-serif" font-size="11" font-weight="600" letter-spacing="3"><textPath href="#c">WATCH THE VIDEO · WATCH THE VIDEO ·</textPath></text></svg>
+<svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="c" d="M66 66 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"></path></defs><text fill="#EFC88B" font-family="Montserrat,sans-serif" font-size="10" font-weight="600" letter-spacing="2.6"><textPath href="#c" textLength="314" lengthAdjust="spacing">WATCH THE VIDEO · WATCH THE VIDEO ·&#160;</textPath></text></svg>
 <button type="button" aria-label="Watch the video"><svg width="18" height="18" viewBox="0 0 24 24" fill="#EFC88B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
 </div>
 </div>
@@ -387,10 +405,10 @@ body.vopen{overflow:hidden}
 <h3 style="font-size:40px;line-height:1.1">Get In Touch</h3>
 <p style="margin-top:16px">We are here for you! You can find us at our address, contact us by phone or email for any questions or appointments.</p>
 <div class="info">
-<div><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h5l2 6-3 2a14 14 0 0 0 7 7l2-3 6 2v5a2 2 0 0 1-2 2A20 20 0 0 1 6 7a2 2 0 0 1 2-2z"></path></svg><b>Phone</b><span translate="no">+1 (516) 555-0142</span></div>
-<div><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"></rect><path d="M5 9l11 8 11-8"></path></svg><b>Email</b><span translate="no">contact@luna-beauty.de</span></div>
-<div><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27l2-6a11 11 0 1 1 4 4z"></path></svg><b>WhatsApp</b><span translate="no">+1 (516) 555-0187</span></div>
-<div><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"></path><circle cx="16" cy="13" r="3"></circle></svg><b><span translate="no">LUNA</span> Salon</b><span><a data-address translate="no" href="https://www.google.com/maps/search/?api=1&amp;query=40.7473,-73.6390" target="_blank" rel="noopener" aria-label="Open the address in Maps">Jackson Ave &amp; Mineola Blvd,<br>Mineola, NY 11501</a></span></div>
+<div><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h5l2 6-3 2a14 14 0 0 0 7 7l2-3 6 2v5a2 2 0 0 1-2 2A20 20 0 0 1 6 7a2 2 0 0 1 2-2z"></path></svg><b>Phone</b><span class="nw" translate="no">+1 (516) 555-0142</span></div>
+<div><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"></rect><path d="M5 9l11 8 11-8"></path></svg><b>Email</b><span class="nw" translate="no">contact@luna-beauty.de</span></div>
+<div><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27l2-6a11 11 0 1 1 4 4z"></path></svg><b>WhatsApp</b><span class="nw" translate="no">+1 (516) 555-0187</span></div>
+<div><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"></path><circle cx="16" cy="13" r="3"></circle></svg><b><span translate="no">LUNA</span> Salon</b><span><a data-address translate="no" href="https://www.google.com/maps/search/?api=1&amp;query=40.7473,-73.6390" target="_blank" rel="noopener" aria-label="Open the address in Maps"><span class="al">Jackson Ave &amp;</span> <span class="al">Mineola Blvd,</span><br><span class="al">Mineola, NY 11501</span></a></span></div>
 </div>
 <div class="frame map" translate="no" data-lat="40.7473" data-lng="-73.6390" data-zoom="17"><img class="photo" src="map.webp?v=49707a53" loading="lazy" decoding="async" alt="Map of Mineola, New York, with a pin on Jackson Avenue near Mineola Boulevard" style="position:absolute;inset:0"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="#EF764E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:50%;top:44%;transform:translate(-50%,-100%)"><path d="M16 28s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z" fill="#0C0606"></path><circle cx="16" cy="13" r="3"></circle></svg></div>
 </div>
